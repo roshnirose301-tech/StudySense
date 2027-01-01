@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySense - Smart Study Analyzer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #eef2ff, #fce7f3, #e0f2fe);
+            min-height: 100vh;
+            color: #26324a;
+            padding: 25px 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        header h1 {
+            font-size: 36px;
+            color: #6251d5;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #7764e8, #b06be8);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px #a5a0d655;
+        }
+
+        .welcome h2 {
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px #64748b20;
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            color: #6251d5;
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #475569;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8d9eb;
+            border-radius: 10px;
+            font-size: 15px;
+            background: #fafaff;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #7764e8;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #7564e8, #b16be7);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        .result {
+            background: #f0edff;
+            border-left: 5px solid #7564e8;
+            padding: 22px;
+            border-radius: 12px;
+        }
+
+        .result h3 {
+            color: #6251d5;
+            margin-bottom: 12px;
+        }
+
+        .result ul {
+            padding-left: 20px;
+            line-height: 2;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 29px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>📚 StudySense</h1>
+        <p>Smart Study Pattern Analyzer Using Machine Learning</p>
+    </header>
+
+    <section class="welcome">
+        <h2>Welcome to StudySense! 🌟</h2>
+        <p>Understand your study habits and discover a better way to plan your learning journey.</p>
+    </section>
+
+    <section class="card">
+
+        <h2>📝 Enter Your Study Details</h2>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form action="/predict" method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Daily Study Hours</label>
+                    <input type="number" name="study_hours"
+                    min="0" max="24" step="0.5" required
+                    placeholder="Example: 3">
+                </div>
+
+                <div class="form-group">
+                    <label>Break Frequency (per day)</label>
+                    <input type="number" name="break_frequency"
+                    min="0" max="20" required
+                    placeholder="Example: 2">
+                </div>
+
+                <div class="form-group">
+                    <label>Sleep Hours</label>
+                    <input type="number" name="sleep_hours"
+                    min="0" max="24" step="0.5" required
+                    placeholder="Example: 7">
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Study Time</label>
+                    <select name="preferred_time" required>
+                        <option value="">Select time</option>
+                        <option value="Morning">Morning</option>
+                        <option value="Evening">Evening</option>
+                        <option value="Night">Night</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Revision Frequency (per week)</label>
+                    <input type="number" name="revision_frequency"
+                    min="0" max="20" required
+                    placeholder="Example: 3">
+                </div>
+
+                <div class="form-group">
+                    <label>Weekly Study Days</label>
+                    <input type="number" name="weekly_study_days"
+                    min="0" max="7" required
+                    placeholder="Example: 5">
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Analyze My Study Pattern
+            </button>
+
+        </form>
+
+    </section>
+
+    {% if prediction %}
+
+    <section class="card">
+        <h2>Your Study Analysis</h2>
+
+        <div class="result">
+            <h3>Predicted Study Pattern: {{ prediction }}</h3>
+
+            <h3>Personalized Suggestions</h3>
+
+            <ul>
+                {% for item in recommendations %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+
+    {% endif %}
+
+    <footer>
+        <p>StudySense © 2027 | Learn Better, Plan Smarter</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
