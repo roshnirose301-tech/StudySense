@@ -1,0 +1,178 @@
+
+/* StudySense - Main Stylesheet */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #eef2ff,
+        #fce7f3,
+        #e0f2fe
+    );
+    min-height: 100vh;
+    color: #26324a;
+    padding: 25px 15px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+header h1 {
+    font-size: 38px;
+    color: #6251d5;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.welcome {
+    background: linear-gradient(
+        120deg,
+        #7764e8,
+        #b06be8
+    );
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 20px #a5a0d655;
+}
+
+.welcome h2 {
+    margin-bottom: 12px;
+}
+
+.card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px #64748b20;
+}
+
+.card h2 {
+    color: #6251d5;
+    margin-bottom: 22px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+label {
+    font-weight: 600;
+    color: #475569;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d8d9eb;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #fafaff;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #7764e8;
+    box-shadow: 0 0 0 3px #7764e820;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(
+        90deg,
+        #7564e8,
+        #b16be7
+    );
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px #7564e855;
+}
+
+.result {
+    background: #f0edff;
+    border-left: 5px solid #7564e8;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.result h3 {
+    color: #6251d5;
+    margin-bottom: 15px;
+}
+
+.result ul {
+    padding-left: 20px;
+    line-height: 2;
+}
+
+.error {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 29px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .welcome {
+        padding: 22px;
+    }
+}
